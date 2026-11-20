@@ -79,7 +79,8 @@ async function loadAeds() {
 
                 marker.bindPopup(
                     `<strong>${escapeHtml(aed.name)}</strong><br>` +
-                    `${escapeHtml(aed.address)}`
+                    `${escapeHtml(aed.address)}<br>` +
+                    `${escapeHtml(aed.notes || "")}`
                 );
 
                 mappedCount++;
