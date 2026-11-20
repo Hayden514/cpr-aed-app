@@ -126,9 +126,59 @@ function escapeHtml(value) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+    initializeCprNavigation();
+
     const mapReady = initializeMap();
 
     if (mapReady) {
         await loadAeds();
     }
 });
+
+// CPR step navigation
+function initializeCprNavigation() {
+    const steps = document.querySelectorAll("#cpr-instructions .cpr-steps > li");
+    const progress = document.getElementById("cpr-progress");
+    const previousButton = document.getElementById("cpr-previous");
+    const nextButton = document.getElementById("cpr-next");
+
+    if (
+        steps.length === 0 ||
+        !progress ||
+        !previousButton ||
+        !nextButton
+    ) {
+        console.error("CPR navigation elements could not be found.");
+        return;
+    }
+
+    let currentStep = 0;
+
+    function showStep() {
+        steps.forEach((step, index) => {
+            step.hidden = index !== currentStep;
+        });
+
+        progress.textContent =
+            `Step ${currentStep + 1} of ${steps.length}`;
+
+        previousButton.disabled = currentStep === 0;
+        nextButton.disabled = currentStep === steps.length - 1;
+    }
+
+    previousButton.addEventListener("click", () => {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep();
+        }
+    });
+
+    nextButton.addEventListener("click", () => {
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep();
+        }
+    });
+
+    showStep();
+}

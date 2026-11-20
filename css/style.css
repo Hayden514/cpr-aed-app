@@ -110,3 +110,95 @@ section h2 {
         height: 320px;
     }
 }
+
+/* CPR instructions */
+#cpr-instructions h2 {
+    margin-bottom: 16px;
+}
+
+.cpr-scope {
+    color: #526174;
+    line-height: 1.7;
+}
+
+.cpr-warning {
+    margin: 20px 0;
+    padding: 16px;
+    color: #8b1e1e;
+    background-color: #fff0f0;
+    border: 1px solid #e8b5b5;
+    border-left: 5px solid #b42318;
+    border-radius: 8px;
+}
+
+.cpr-steps {
+    padding-left: 28px;
+}
+
+.cpr-steps li {
+    margin-bottom: 18px;
+    padding: 16px;
+    background-color: #f8fafc;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+}
+
+.cpr-steps h3 {
+    margin: 0 0 8px;
+    color: #173b63;
+}
+
+.cpr-steps p {
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .cpr-steps {
+        padding-left: 22px;
+    }
+
+    .cpr-steps li {
+        padding: 12px;
+    }
+}
+
+/* CPR step navigation */
+.cpr-navigation {
+    margin: 20px 0;
+    padding: 16px;
+    background-color: #f4f7fb;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+}
+
+#cpr-progress {
+    margin: 0 0 12px;
+    font-weight: bold;
+    color: #173b63;
+}
+
+.cpr-navigation-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cpr-navigation-buttons button {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 6px;
+    color: white;
+    background-color: #173b63;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cpr-navigation-buttons button:hover:not(:disabled) {
+    background-color: #24588b;
+}
+
+.cpr-navigation-buttons button:disabled {
+    background-color: #9aa8b7;
+    cursor: not-allowed;
+}
