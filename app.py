@@ -37,7 +37,11 @@ def get_aeds():
     try:
         rows = connection.execute(
             """
-            SELECT id, name, address, latitude, longitude, notes
+            SELECT
+                id, name, address, latitude, longitude, notes,
+                official_map_number, building_code, location_description,
+                coordinate_type, verification_status, public_access_status,
+                access_hours, access_restrictions, operational_status
             FROM aeds
             ORDER BY id
             """

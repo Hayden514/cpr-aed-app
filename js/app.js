@@ -80,7 +80,13 @@ async function loadAeds() {
                 marker.bindPopup(
                     `<strong>${escapeHtml(aed.name)}</strong><br>` +
                     `${escapeHtml(aed.address)}<br>` +
-                    `${escapeHtml(aed.notes || "")}`
+                    `${escapeHtml(aed.notes || "")}<br>` +
+                    `<strong>Access hours:</strong> ` +
+                    `${escapeHtml(aed.access_hours || "Not confirmed")}<br>` +
+                    `<strong>Access restrictions:</strong> ` +
+                    `${escapeHtml(aed.access_restrictions || "Not confirmed")}<br>` +
+                    `<strong>Operational status:</strong> ` +
+                    `${escapeHtml(aed.operational_status || "Not confirmed")}`
                 );
 
                 mappedCount++;
