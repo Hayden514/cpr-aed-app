@@ -21,3 +21,10 @@ htmlcov/
 # Local SQLite databases
 database/*.db
 database/*.db-journal
+
+# Local SQLite database backups
+database/backups/
+
+# Local AED data drafts and working copies
+database/*draft*.csv
+database/campus_aeds_draft*.csv
