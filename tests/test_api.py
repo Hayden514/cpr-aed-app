@@ -43,3 +43,61 @@ def test_aed_records_have_required_fields():
 
     for aed in data["aeds"]:
         assert required_fields.issubset(aed.keys())
+
+
+def test_get_aeds_returns_500_when_database_connection_fails(monkeypatch):
+    def raise_connection_error():
+        raise app.sqlite3.OperationalError("Database connection failed")
+
+    monkeypatch.setattr(app, "get_db_connection", raise_connection_error)
+
+    test_app = app.app.test_client()
+    response = test_app.get("/api/aeds")
+
+    assert response.status_code == 500
+
+
+def test_get_aeds_returns_500_and_closes_connection_on_query_failure(monkeypatch):
+    class FakeConnection:
+        closed = False
+
+        def execute(self, query):
+            raise app.sqlite3.OperationalError("SQL query failed")
+
+        def close(self):
+            self.closed = True
+
+    fake_connection = FakeConnection()
+
+    monkeypatch.setattr(
+        app,
+        "get_db_connection",
+        lambda: fake_connection,
+    )
+
+    test_app = app.app.test_client()
+    response = test_app.get("/api/aeds")
+
+    assert response.status_code == 500
+    assert fake_connection.closed is True
+
+
+def test_home_page_returns_200():
+    response = app.app.test_client().get("/")
+
+    assert response.status_code == 200
+    assert "text/html" in response.content_type
+
+
+def test_css_route_returns_200():
+    response = app.app.test_client().get("/css/style.css")
+
+    assert response.status_code == 200
+    assert "text/css" in response.content_type
+
+
+def test_javascript_route_returns_200():
+    response = app.app.test_client().get("/js/app.js")
+
+    assert response.status_code == 200
+    assert "javascript" in response.content_type
