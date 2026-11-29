@@ -20,7 +20,7 @@ function initializeMap() {
         maxZoom: 19
     }).addTo(aedMap);
 
-    aedMarkers = L.layerGroup().addTo(aedMap);
+    aedMarkers = L.featureGroup().addTo(aedMap);
 
     return true;
 }
