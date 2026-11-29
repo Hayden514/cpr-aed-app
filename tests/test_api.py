@@ -101,3 +101,33 @@ def test_javascript_route_returns_200():
 
     assert response.status_code == 200
     assert "javascript" in response.content_type
+
+
+def test_get_aeds_returns_empty_list_when_database_is_empty(monkeypatch):
+    connection = app.sqlite3.connect(":memory:")
+    connection.row_factory = app.sqlite3.Row
+
+    connection.execute(
+        """
+        CREATE TABLE aeds (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            address TEXT NOT NULL,
+            latitude REAL,
+            longitude REAL,
+            notes TEXT
+        )
+        """
+    )
+
+    monkeypatch.setattr(
+        app,
+        "get_db_connection",
+        lambda: connection,
+    )
+
+    response = app.app.test_client().get("/api/aeds")
+    data = response.get_json()
+
+    assert response.status_code == 200
+    assert data == {"aeds": []}
