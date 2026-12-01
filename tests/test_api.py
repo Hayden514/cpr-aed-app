@@ -115,7 +115,16 @@ def test_get_aeds_returns_empty_list_when_database_is_empty(monkeypatch):
             address TEXT NOT NULL,
             latitude REAL,
             longitude REAL,
-            notes TEXT
+            notes TEXT,
+	    official_map_number INTEGER,
+            building_code TEXT,
+            location_description TEXT,
+            coordinate_type TEXT,
+            verification_status TEXT,
+            public_access_status TEXT,
+            access_hours TEXT NOT NULL DEFAULT 'Not confirmed',
+            access_restrictions TEXT NOT NULL DEFAULT 'Not confirmed',
+            operational_status TEXT NOT NULL DEFAULT 'Not confirmed'
         )
         """
     )
