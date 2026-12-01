@@ -116,7 +116,7 @@ def test_get_aeds_returns_empty_list_when_database_is_empty(monkeypatch):
             latitude REAL,
             longitude REAL,
             notes TEXT,
-	    official_map_number INTEGER,
+            official_map_number INTEGER,
             building_code TEXT,
             location_description TEXT,
             coordinate_type TEXT,
