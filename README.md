@@ -9,7 +9,7 @@ Build a web application that helps users locate Automated External Defibrillator
 ## Current Implementation
 
 - Flask backend serving the web interface and AED API.
-- SQLite database storing 17 AED location records.
+- SQLite database; the current development database contains 17 AED location records.
 - Interactive map using Leaflet and OpenStreetMap.
 - AED records displayed in a list, with map markers for records containing valid coordinates.
 - Location detail popups displaying AED location information, access hours, access restrictions, and operational status.
@@ -19,7 +19,7 @@ Build a web application that helps users locate Automated External Defibrillator
 
 ## AED Data and Verification Notes
 
-The database currently contains 17 AED records.
+The current development environment's local database contains 17 AED records. A fresh clone does not include these records automatically; see the database setup instructions below.
 
 Some coordinates represent building-level references rather than the exact physical locations of AED devices.
 
@@ -66,7 +66,21 @@ python database/init_db.py
 
 The initialization script creates the AED table with the current database schema. It also adds missing columns to an existing older schema without deleting existing AED records.
 
-Note: Database initialization creates the table structure but does not import the project's 17 AED records. The database file and its data must be provided separately when setting up a fresh environment.
+Note: Database initialization creates the table structure but does not import the project's 17 AED records. The AED CSV dataset must be obtained separately when setting up a fresh environment.
+
+If you have obtained an authorized copy of the AED CSV dataset, place it at `database/aed_locations.csv` and run:
+
+```bash
+python database/import_aed_data.py
+```
+
+To import the CSV into a database at a different path, use:
+
+```bash
+python database/import_aed_data.py --database path/to/database.db
+```
+
+The CSV dataset is not included in this public repository because permission to redistribute the extracted data has not yet been confirmed. Do not publish or redistribute the dataset without the required authorization.
 
 ### 5. Start the application
 

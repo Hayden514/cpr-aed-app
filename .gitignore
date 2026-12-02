@@ -28,3 +28,6 @@ database/backups/
 # Local AED data drafts and working copies
 database/*draft*.csv
 database/campus_aeds_draft*.csv
+
+# Local AED dataset (redistribution permission not confirmed)
+database/aed_locations.csv
