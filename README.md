@@ -4,15 +4,30 @@ CSCI 480 Capstone I project.
 
 ## Project Goal
 
-Build a web application that helps users locate AED devices and access CPR guidance during an emergency.
+Build a web application that helps users locate Automated External Defibrillator (AED) devices and access step-by-step CPR guidance during an emergency.
 
 ## Current Implementation
 
 - Flask backend serving the web interface and AED API.
-- SQLite database for storing AED location records.
-- Leaflet and OpenStreetMap for an interactive map.
+- SQLite database storing 17 AED location records.
+- Interactive map using Leaflet and OpenStreetMap.
 - AED records displayed in a list, with map markers for records containing valid coordinates.
-- Empty-database handling so the application does not display fabricated AED locations.
+- Location detail popups displaying AED location information, access hours, access restrictions, and operational status.
+- Empty-database handling to prevent fabricated AED locations from being displayed.
+- Five-step CPR guidance with Previous and Next navigation.
+- Automated tests covering the API and web routes.
+
+## AED Data and Verification Notes
+
+The database currently contains 17 AED records.
+
+Some coordinates represent building-level references rather than the exact physical locations of AED devices.
+
+Official access-hour information has been documented for 4 of the 17 records. Access hours for the remaining records have not been confirmed.
+
+AED operational status is marked "Not confirmed" where device-level operational verification has not been established.
+
+Users should not assume that every listed AED is currently accessible or operational.
 
 ## Technology Stack
 
@@ -22,49 +37,66 @@ Build a web application that helps users locate AED devices and access CPR guida
 - HTML, CSS, and JavaScript
 - Leaflet
 - OpenStreetMap
+- pytest
 
 ## Setup
 
-1. Create and activate a Python virtual environment, if needed.
-2. Install Flask:
+### 1. Clone the repository
 
-   ```bash
-   python -m pip install Flask
-   ```
+Clone the project repository and enter the project directory.
 
-3. Initialize the database:
+### 2. Create and activate a virtual environment
 
-   ```bash
-   python database/init_db.py
-   ```
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-4. Start the application:
+### 3. Install dependencies
 
-   ```bash
-   python app.py
-   ```
+```bash
+python -m pip install -r requirements.txt
+```
 
-5. Open `http://127.0.0.1:5000` in a browser.
+### 4. Initialize the database
+
+```bash
+python database/init_db.py
+```
+
+The initialization script creates the AED table with the current database schema. It also adds missing columns to an existing older schema without deleting existing AED records.
+
+Note: Database initialization creates the table structure but does not import the project's 17 AED records. The database file and its data must be provided separately when setting up a fresh environment.
+
+### 5. Start the application
+
+```bash
+python app.py
+```
+
+### 6. Open the application
+
+Open the following address in a web browser:
+
+http://127.0.0.1:5000
+
+## Running Tests
+
+With the virtual environment activated, run:
+
+```bash
+python -m pytest
+```
 
 ## Current Limitations
 
-- No verified AED location dataset has been added yet.
-- CPR guidance content is not implemented yet.
-- Internet access is required to load the external map library and map tiles.
+- Some AED coordinates are building-level references, not exact device locations.
+- Access hours are not confirmed for every AED location.
+- Device-level operational status has not been confirmed for all records.
+- Internet access is required to load the external map library and OpenStreetMap tiles.
 
-## Planned Next Steps
+## Safety Note
 
-- Add verified AED location data from an appropriate source.
-- Test AED markers and location details.
-- Implement clear, step-by-step CPR guidance.
-- Add tests and improve documentation.
+This prototype is for development and demonstration. It is not a substitute for emergency services or certified CPR training.
 
-**Safety note:** This prototype is for development and demonstration. It is not a substitute for emergency services or certified CPR training. In an emergency, call 911 and follow the dispatcher's instructions.
-
-   ```bash
-source .venv/bin/activate
-   ```
-
-   ```bash
-python app.py
-   ```
+In an emergency, call 911 and follow the dispatcher's instructions.
