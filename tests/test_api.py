@@ -1,19 +1,59 @@
 import app
+import pytest
+from database.init_db import init_db
 
 
-def test_get_aeds_returns_200():
+@pytest.fixture
+def test_database(tmp_path, monkeypatch):
+    """Create an isolated SQLite database with two sample AED records."""
+    database_path = tmp_path / "test_aeds.db"
+    init_db(database_path)
+
+    connection = app.sqlite3.connect(database_path)
+    try:
+        connection.executemany(
+            """
+            INSERT INTO aeds (name, address, latitude, longitude, notes)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    "Test AED 1",
+                    "100 Test Street",
+                    35.6001,
+                    -82.5501,
+                    "Artificial test record 1",
+                ),
+                (
+                    "Test AED 2",
+                    "200 Test Avenue",
+                    35.6002,
+                    -82.5502,
+                    "Artificial test record 2",
+                ),
+            ],
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    monkeypatch.setattr(app, "DATABASE_PATH", database_path)
+    return database_path
+
+
+def test_get_aeds_returns_200(test_database):
     response = app.app.test_client().get("/api/aeds")
 
     assert response.status_code == 200
 
 
-def test_get_aeds_returns_json():
+def test_get_aeds_returns_json(test_database):
     response = app.app.test_client().get("/api/aeds")
 
     assert response.is_json
 
 
-def test_get_aeds_contains_aeds_list():
+def test_get_aeds_contains_aeds_list(test_database):
     response = app.app.test_client().get("/api/aeds")
     data = response.get_json()
 
@@ -21,14 +61,19 @@ def test_get_aeds_contains_aeds_list():
     assert isinstance(data["aeds"], list)
 
 
-def test_get_aeds_returns_17_records():
+def test_get_aeds_returns_2_sample_records(test_database):
     response = app.app.test_client().get("/api/aeds")
     data = response.get_json()
 
-    assert len(data["aeds"]) == 17
+    assert response.status_code == 200
+    assert len(data["aeds"]) == 2
+    assert {aed["name"] for aed in data["aeds"]} == {
+        "Test AED 1",
+        "Test AED 2",
+    }
 
 
-def test_aed_records_have_required_fields():
+def test_aed_records_have_required_fields(test_database):
     response = app.app.test_client().get("/api/aeds")
     data = response.get_json()
 
@@ -40,6 +85,8 @@ def test_aed_records_have_required_fields():
         "longitude",
         "notes",
     }
+
+    assert len(data["aeds"]) == 2
 
     for aed in data["aeds"]:
         assert required_fields.issubset(aed.keys())
